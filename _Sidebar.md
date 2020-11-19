@@ -1,1 +1,1 @@
-[Home](/)
+## [Home](/ExeVirus/boxgen/wiki)
