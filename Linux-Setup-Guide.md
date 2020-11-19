@@ -1,7 +1,7 @@
 There are two forms of lua, a fast one (luaJIT) and a slow one (Lua). I reccomend you install luajit on your system instead of lua:
 
 # A. Setting up luaJIT on linux
-luaJIT must be installed from source, i.e. compiled. 
+luaJIT must be installed from source, i.e. compiled. If step number 3 fails for you, you need to install a package called "dev-essential" on ubuntu/debian or subscribe to "development-tools" for redhat/centos/fedora
 
 #### 1. Download the source
 ```
@@ -20,7 +20,7 @@ make && sudo make install
 sudo ln -sf luajit-2.1.0-beta3 /usr/local/bin/luajit
 ```
 
-You can now run any lua file like so:
+## You can now run any lua file like so:
 ```
 luajit run.lua
 ```
