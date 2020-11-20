@@ -84,11 +84,20 @@ run.bat run.lua -h
 ```
 output:
 ```
+There are three ways to specify arguments for this program:
 
+  1. Interactively: "run.lua -i"
 
+  2. User specified .lua settings file: "run.lua -f <path+filename.lua>"
+      a. see settings.lua for example
 
+  3. Directly:
+      a.     run.lua -c <filename> <relocate> <outfile> <spacing> <minfill> <minvol> <minqual>
+      b. eg: run.lua -c models/example.obj false - 0.2 - 0.08 0.1
+      c. If you specify "-" for any parameters, the default will be used.
 
-
+By default, the provided settings.lua is used.
+If that file is missing, internal defaults are used
 ```
 
 Notice that the help.lua says there are other ways to specify how to run the program besides run.lua. I'm going to show you the setting file method, by overrideing settings.lua but keep in mind you can copy that file and specify any valid settings.lua file you want, just as the help says. 
