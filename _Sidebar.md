@@ -6,3 +6,5 @@
 ### [Advanced Walkthrough](/ExeVirus/boxgen/wiki/Advanced-Walkthrough) 🔬 
 ### [Meshlab Tutorial](/ExeVirus/boxgen/wiki/Meshlab-Tutorial) 🧪 
 ### [Creative Ideas](/ExeVirus/boxgen/wiki/Creative-Ideas) 🎨 🕹️ 
+
+### [Plotly Overview](/ExeVirus/boxgen/wiki/Plotly-Overview) :bar_chart:

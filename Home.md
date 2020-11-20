@@ -21,6 +21,9 @@ Welcome to the boxgen wiki!
 - ### [Creative Ideas](https://github.com/ExeVirus/boxgen/wiki/Creative-Ideas) 
     Things that have been pulled off with boxgen and meshes with minetest. Use this for inspiration! :rainbow:
 
+- ### [Plotly Overview](https://github.com/ExeVirus/boxgen/wiki/Plotly-Overview) 
+    "How the heck do I use boxes.html?" You've come to the right place.
+
 
 
 
