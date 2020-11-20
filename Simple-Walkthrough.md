@@ -21,7 +21,7 @@ I'm doing my walkthroughs on windows, as these users tend to be the non-programm
 
 Here is a screenshot of my ready-to-go setup:
 
-<p align="center"><img alt="windows setup screenshot" src="https://github.com/ExeVirus/boxgen/wiki/assets/windows_setup_screenshot.jpg" width="300"></p>
+<p align="center"><img alt="windows setup screenshot" src="https://github.com/ExeVirus/boxgen/wiki/assets/windows_setup_screenshot.jpg" min-width="360" max-width="500"></p>
 
 ---
 
@@ -31,7 +31,7 @@ I'm going to cheat here with some .obj files I know are watertight, because I ma
 
 Anyways, here's a screenshot of that .obj:
 
-<p align="center"><img alt="windows setup screenshot" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike.jpg" width="300"></p>
+<p align="center"><img alt="windows setup screenshot" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike.jpg" min-width="360" max-width="800"></p>
 
 Note that this object is mostly centered on 0,0,0 but it extends partially below -1.5 and so can/should be represented by 2 nodes. I did not have this program however, so I just did one node and left the bottom part of the object with a slgihtly improper collision box. These are decisions I leave to you, as the mod maker. 
 
@@ -47,31 +47,36 @@ Place spike.obj into your boxgen/models folder for use on the next step.
 This is the hardish, but useful later way:
 
 1. Open cmd.exe (command prompt)
+
 2. Then type:
-```
-cd 
-```
-with a space after.
+    ```
+    cd 
+    ```
+    with a space after.
+
 3. Open file explorer and find the boxgen folder. Copy the address in the top of explorer once you get there.
+
 4. Go back to your waiting command prompt and [right click] to paste the address. Hit [enter].
+
 5. You are now in the right folder in command prompt, congradulations! 
+
 6. type this command:
-```
-run.bat run.lua -c models/spike.obj
-```
-or for linux:
-```
-luajit run.lua -c models/spike.obj
-```
+    ```
+    run.bat run.lua -c models/spike.obj
+    ```
+    or for linux:
+    ```
+    luajit run.lua -c models/spike.obj
+    ```
 
 Congrats, you just generated your first boxes for spike.obj! 
 You can view them by opening the boxes.html file that was generated in the boxgen folder:
 
-<p align="center"><img alt="boxgen folder with boxes.html" src="https://github.com/ExeVirus/boxgen/wiki/assets/folder_boxes.jpg" width="250"></p>
+<p align="center"><img alt="boxgen folder with boxes.html" src="https://github.com/ExeVirus/boxgen/wiki/assets/folder_boxes.jpg" min-width="360" max-width="500"></p>
 
 Mine looks like this:
 
-<p align="center"><img alt="spike.obj in boxes.html" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike1.jpg" width="325"></p>
+<p align="center"><img alt="spike.obj in boxes.html" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike1.jpg" min-width="360" max-width="800"></p>
 
 To see the rest of the options available, in command prompt type:
 ```
@@ -118,7 +123,7 @@ minvol: This is the minimum volume any box can be. Any boxes that would be small
 
 minqual: This is an advanced parameter that can help when you are trying to balance accuracy and speed. Essentially it stops boxes from growing in ways we would consider "stupid" :wink: For example, let's consider this 2D example where we have a box that, so far, contains only filled parts of the mesh:
 
-<p align="center"><img alt="2D Example" src="https://github.com/ExeVirus/boxgen/wiki/assets/2d_example.png" width="250"></p>
+<p align="center"><img alt="2D Example" src="https://github.com/ExeVirus/boxgen/wiki/assets/2d_example.png" min-width="360" max-width="800"></p>
 
 But if it were to grow into the orange box area and capture that last voxel, then we would also capture a lot of voxels that aren't in the mesh. A human would say, "don't do it!" so, we have minqual to do that for us. 
 
@@ -143,7 +148,7 @@ run.bat run.lua -c models/spike.obj - - 0.1 0.9 0.0001 0.2
 
 and the results:
 
-<p align="center"><img alt="spike.obj with accuracy" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike2.jpg" width="325"></p>
+<p align="center"><img alt="spike.obj with accuracy" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike2.jpg" min-width="360" max-width="800"></p>
 
 Notice that we are at nearly *300* collision boxes. Only the truly evil push that amount of calculation on a server for a single object. 
 
@@ -164,7 +169,7 @@ run.bat run.lua -c models/spike.obj - - 0.03 0.65 0.05 0
 
 Output, *3 minutes later*:
 
-<p align="center"><img alt="spike.obj with speed" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike3.jpg" width="325"></p>
+<p align="center"><img alt="spike.obj with speed" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike3.jpg" min-width="360" max-width="800"></p>
 
 Not too shabby, and it's only using 11 boxes. Nice.
 
@@ -178,7 +183,7 @@ run.bat run.lua -c models/spike.obj - - 0.06 0.72 0.02 0.08
 
 Output:
 
-<p align="center"><img alt="spike.obj balanced" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike4.jpg" width="325"></p>
+<p align="center"><img alt="spike.obj balanced" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike4.jpg" min-width="360" max-width="800"></p>
 
 Hmmm.. pretty accurate, but a few too many boxes. How about I show you what happens when we reduce the number of voxels with the same other 3 parameters:
 
@@ -188,7 +193,7 @@ run.bat run.lua -c models/spike.obj - - 0.08 0.72 0.02 0.08
 
 and the output:
 
-<p align="center"><img alt="spike.obj balanced 2" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike5.jpg" width="325"></p>
+<p align="center"><img alt="spike.obj balanced 2" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike5.jpg" width="min-width="360" max-width="800"></p>
 
 That's better, now we're at 36 boxes (and only 2 nodes required to represent it, notice that in the accuracy optimization, it needed 4).
 
@@ -198,3 +203,30 @@ When using this program, you can figure on 4-8 minutes to get a new .obj to a .b
 
 ### Part VII Export (and Import)
 
+Okay, so after we have finished all our fiddling and are ready to get crackin and export this baby. Well, it already *is* exported. In your folder, you'll notice a "spike.box" file. This file contains the needed information for the [autobox](https://github.com/ExeVirus/autobox) mod to load into minetest exactly what we see with boxes.html. Reccomended method!
+
+But... lets say that you want to skip using autobox. Well, you can:
+
+a. Write your own autobox equivalent.
+
+b. Use only part of the exported data for your mesh collisions.
+
+I'll explain option b now, and hopefully someone finds it useful. So meshes that are larger than 3x3x3 / not centered at the origin will result in boxes outside of the origin node. This means we need to use multiple nodes to represent the object. But, let's say that you don't want to do that and just use one node and collision box set and ignore the rest. For example, that's basically exactly what I do with spike.obj in my rocks mod, though by hand. 
+
+To get an idea of which set of boxes will be provided, look at boxes.html and note that the sets have numbers. The set centered around the origin is the set that will be exported. For example, the boxes.html for example.obj on default settings has an origin set named "set5". If you don't see a set near the origin, then you have no boxes near the origin and you should use my autobox mod (or move the mesh with blender or meshlab, etc).
+
+Fun fact, you can turn off displayed sets in boxes.html by left clicking them. if you double click, *only* that set will be shown. Nifty for looking at the origin set boxes. 
+
+So, after looking at the boxes and approving of what you see, you can use this command in the boxgen folder:
+
+```
+lua ToByHand.lua spike.box
+```
+
+You will be asked to enter a filename, I use "spike.txt":
+
+<p align="center"><img alt="spike.txt" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike_txt.jpg" width="min-width="360" max-width="500"></p>
+
+And now you'll find that text file in the boxgen folder. Open it and a nice explanation of how to add the collision box data for that single node definition is provided, as well as the text to copy-paste. 
+
+Again, this method is only useful for those who don't want to include/depend on autobox, and only for meshes very close or smaller than 3x3x3, centered around the origin. 

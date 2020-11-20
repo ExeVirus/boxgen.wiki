@@ -42,7 +42,7 @@ I take the .obj and voxelize the volume. I then break the voxels up into groups 
 
 Starting at the bottom left corner voxel, I grow a box by using aggressive merge to encapulate voxels until it reaches our constraints (minimum fill, minimum quality). I then check the size of the box against min-size, if larger, we keep the box and remove all contained voxels. If smaller, we remove just the starting voxel. Continue until no voxels remain for the group.
 
-These boxes are then exported to a data.box file using the same serialize as minetest.serialize.
+These boxes are then exported to a <original filename>.box file using the same serialize as minetest.serialize.
 
 #### For those who want a better explaination: 
 
@@ -88,6 +88,6 @@ These boxes are then exported to a data.box file using the same serialize as min
 
 6. Export Boxes.html for you to view the mesh, voxel grid, and generated boxes using a great free javascript library called plotly
 
-7. Export the box and grouping data to data.box for import into autobox mod. 
+7. Export the box and grouping data to <original filename>.box for import into autobox mod. 
 
 
