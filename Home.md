@@ -16,7 +16,7 @@ Welcome to the boxgen wiki!
     Details how to take a *not* watertight mesh and use meshlab to make a watertight        representation
 
 - ### [Meshlab Tutorial](https://github.com/ExeVirus/boxgen/wiki/Meshlab-Tutorial) 
-    Explains how to become a meashlab Kung-fu artist :martial_arts_uniform:
+    Explains how to become a meshlab Kung-fu artist :martial_arts_uniform:
 
 - ### [Creative Ideas](https://github.com/ExeVirus/boxgen/wiki/Creative-Ideas) 
     Things that have been pulled off with boxgen and meshes with minetest. Use this for inspiration! :rainbow:
