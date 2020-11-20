@@ -123,7 +123,7 @@ minvol: This is the minimum volume any box can be. Any boxes that would be small
 
 minqual: This is an advanced parameter that can help when you are trying to balance accuracy and speed. Essentially it stops boxes from growing in ways we would consider "stupid" :wink: For example, let's consider this 2D example where we have a box that, so far, contains only filled parts of the mesh:
 
-<p align="center"><img alt="2D Example" src="https://github.com/ExeVirus/boxgen/wiki/assets/2d_example.png" min-width="360" max-width="800"></p>
+<p align="center"><img alt="2D Example" src="https://github.com/ExeVirus/boxgen/wiki/assets/2d_example.png" width="250"></p>
 
 But if it were to grow into the orange box area and capture that last voxel, then we would also capture a lot of voxels that aren't in the mesh. A human would say, "don't do it!" so, we have minqual to do that for us. 
 
