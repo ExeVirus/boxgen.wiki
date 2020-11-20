@@ -11,8 +11,10 @@ It's under the MIT license, so feel free to use it for commercial products if yo
 
 # Navigation in plotly
 
-Below is an interactive plotly chart for you to play with from a boxes.html I generated (not optimized for mobile):
+~~Below is an interactive plotly chart for you to play with from a boxes.html~~ curse you github wiki, I worked hard to make that :angryface: 
 
-<iframe width="100%" src="/ExeVirus/boxgen/wiki/assets/boxes.html" title="Boxes.html example"></iframe>
+Anyways, here's a link to the boxes.html page to interact with. Just open it in a new tab: [boxes.html](/ExeVirus/boxgen/wiki/assets/boxes.html)
+
+You should notice that there is a set 
 
 # Using Plotly for other projects
