@@ -11,11 +11,11 @@ The two export methods are:
 1. To autobox's .box file
 2. With a special use .lua program for single node objects
 
-Okay, with that out of the way, let's get crackin.
+Okay, with that out of the way, let's get crackin'
 
 ## Walkthrough
 
-### Part I Download source code and set up lua
+### Part I: Download source code and set up lua
 
 I'm doing my walkthroughs on windows, as these users tend to be the non-programmer types, so I will be setting up according to the [Windows Setup Guide](/ExeVirus/boxgen/wiki/Windows-Setup-Guide). 
 
@@ -35,13 +35,13 @@ Anyways, here's a screenshot of that .obj:
 
 Note that this object is mostly centered on 0,0,0 but it extends partially below -1.5 and so can/should be represented by 2 nodes. I did not have this program however, so I just did one node and left the bottom part of the object with a slgihtly improper collision box. These are decisions I leave to you, as the mod maker. 
 
-This time, however, we are going to do both methods so you can see how boxgen works. I reccomend grabing the same .obj yourself: [download spike.obj](https://raw.githubusercontent.com/ExeVirus/rocks/master/models/spike.obj)-- save the file manually as "spike.obj". 
+This time, however, we are going to do both methods so you can see how boxgen works. I reccomend grabing the same .obj yourself: [download spike.obj](https://cdn.jsdelivr.net/gh/ExeVirus/rocks@tree/master/models/spike.obj)-- save the file manually as "spike.obj". 
 
 Place spike.obj into your boxgen/models folder for use on the next step. 
 
 ---
 
-### PART III Let's try to generate some boxes!
+### PART III: Let's try to generate some boxes!
 
 ##### Via command prompt
 This is the hardish, but useful later way:
