@@ -128,23 +128,28 @@ This happens even if growing wouldn't have made the total fileld to unfilled rat
 
 So based on this discussion try running the object thorugh run.lua again but with:
 
-spacing = 0.03  --may take a while
-minfill = 0.9   --every box contains 90% mesh volume
-minqual = 0.2   --Please no "stupid" growth
-minvol  = 0.0001 --basically let everything through :)
+- spacing = 0.1 *originally, this was 0.03, but that resulted in ~4000 boxes*
+
+- minfill = 0.9 *every box contains 90% mesh volume*
+
+- minqual = 0.2 *Zero "stupid" growth allowed*
+
+- minvol  = 0.0001 *basically let everything through :)*
 
 If you are using command line the command is:
 ```
-run.bat run.lua -c models/spike.obj - - 0.03 0.9 0.0001 0.2
+run.bat run.lua -c models/spike.obj - - 0.1 0.9 0.0001 0.2
 ```
 
 and the results:
 
 <p align="center"><img alt="spike.obj with accuracy" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike2.jpg" width="325"></p>
 
+Notice that we are at nearly *300* collision boxes. Only the truly evil push that amount of calculation on a server for a single object. 
+
 ### Part V Optimize for Speed
 
-Optimizing for speed can actually be slower (while trying to calculate) than opimtizing for accuracy. Why? Because we are focusing on using fewer boxes to represent our object, we must ensure those boxes are super accurate, and therefore we need a small value for spacing. For example, we'll be using 0.01 for this run. 
+Optimizing for speed can actually be slower (on the boxgen side) than opimtizing for accuracy. Why? Because we are focusing on using fewer boxes to represent our object, we must ensure those boxes are super accurate, and therefore we need a small value for spacing. For example, we'll be using 0.03 for this run. 
 
 Next, lets consider our other values. This is a rock, so we don't need to be perfectly acurrate, but we also don't want to make our players angry when they run into the rock even when they're obviously not touching it. So, we should lean towards a decent amount filled, say 0.65. 
 
@@ -154,30 +159,42 @@ Finally, let's consider minimum volume. Oftentimes small boxes are the least use
 
 Let's see how it goes:
 ```
-run.bat run.lua -c models/spike.obj - - 0.01 0.65 0.05 0
+run.bat run.lua -c models/spike.obj - - 0.03 0.65 0.05 0
 ```
 
-Output, *5 minutes later*:
+Output, *3 minutes later*:
 
 <p align="center"><img alt="spike.obj with speed" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike3.jpg" width="325"></p>
 
-Not too shabby, and it's only using X boxes. Nice.
+Not too shabby, and it's only using 11 boxes. Nice.
 
 ### Part VI Balanced Approach
 
-Balanced is up to every person to decide for themselves and their player base and server. I have not done enough testing to know the answer for every setup, but I consider 6-12 boxes for every node to be a decent balance. So we could stop and just use our result from optimizing for speed, but lets get a little more accurate:
+Balanced is up to every person to decide for themselves and their player base and server. I have not done enough testing to know the answer for every setup, but I consider 4-8 boxes for every node in size to be a decent balance. Our object has a volume of roughly 6 nodes (guesstimate), so we should target about 30-40 boxes for this object. Let's take a shot at guessing some good parameters:
 
 ```
-run.bat run.lua -c models/spike.obj - - 0.01 0.7 0.03 0.1
+run.bat run.lua -c models/spike.obj - - 0.06 0.72 0.02 0.08
 ```
 
 Output:
 
 <p align="center"><img alt="spike.obj balanced" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike4.jpg" width="325"></p>
 
-While not as good as my hand calculated bounding boxes, I would consider this plenty good enough for my rocks mod. And for only about 30 minutes of typing all this up and actually running the walkthrough, it's actually faster than it took me to do this rock haha. 
+Hmmm.. pretty accurate, but a few too many boxes. How about I show you what happens when we reduce the number of voxels with the same other 3 parameters:
 
-When using this program, you can figure on 4-8 minutes to get a new .obj to a .box file on average (once you're good at it). As you'll see in the advanced walkthrough, not all meshes are created equal. 
+```
+run.bat run.lua -c models/spike.obj - - 0.08 0.72 0.02 0.08
+```
+
+and the output:
+
+<p align="center"><img alt="spike.obj balanced 2" src="https://github.com/ExeVirus/boxgen/wiki/assets/spike5.jpg" width="325"></p>
+
+That's better, now we're at 36 boxes (and only 2 nodes required to represent it, notice that in the accuracy optimization, it needed 4).
+
+While not as good as my hand calculated bounding boxes, I would consider this plenty good enough for my rocks mod. And for only about 30 minutes of typing all this up and actually running the walkthrough, it's actually faster than it took me to do collisions for this rock by hand, haha. 
+
+When using this program, you can figure on 4-8 minutes to get a new .obj to a .box file on average (when targeting balanced results & once you're good at it). As you'll see in the advanced walkthrough, not all meshes are created equal, though.
 
 ### Part VII Export (and Import)
 
