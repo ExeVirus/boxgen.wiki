@@ -35,7 +35,7 @@ Anyways, here's a screenshot of that .obj:
 
 Note that this object is mostly centered on 0,0,0 but it extends partially below -1.5 and so can/should be represented by 2 nodes. I did not have this program however, so I just did one node and left the bottom part of the object with a slgihtly improper collision box. These are decisions I leave to you, as the mod maker. 
 
-This time, however, we are going to do both methods so you can see how boxgen works. I reccomend grabing the same .obj yourself: [download spike.obj](https://cdn.jsdelivr.net/gh/ExeVirus/rocks@tree/master/models/spike.obj)-- save the file manually as "spike.obj". 
+This time, however, we are going to do both methods so you can see how boxgen works. I reccomend grabing the same .obj yourself: [download spike.obj](https://cdn.jsdelivr.net/gh/ExeVirus/rocks/master/models/spike.obj)-- save the file manually as "spike.obj". 
 
 Place spike.obj into your boxgen/models folder for use on the next step. 
 
