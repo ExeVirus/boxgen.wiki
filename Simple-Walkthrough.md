@@ -97,7 +97,7 @@ Notice that the help.lua says there are other ways to specify how to run the pro
 
 This is really simple to explain, just open the settings.lua file with a text editor (like notepad) and read it. It will explain all the values decently well. 
 
-For those who really wnat to be told, just change the 7th line to:
+For those who really want to be told, just change the 7th line to:
 
 ```lua
 settings.filename = "models/spike.obj"
