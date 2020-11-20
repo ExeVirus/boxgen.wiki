@@ -1,6 +1,6 @@
 # Boxgen Wiki
 
-Welcome to the boxgen wiki, this wiki is broken into many parts outlined below:
+Welcome to the boxgen wiki!
 
 - ### [Windows Setup Guide](https://github.com/ExeVirus/boxgen/wiki/Windows-Setup-Guide)
 
