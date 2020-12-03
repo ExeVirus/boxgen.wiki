@@ -21,4 +21,42 @@ The object I will be working with is a rickety bridge from a mod I will be relea
 
 <p align="center"><img alt="bridge.obj" src="https://github.com/ExeVirus/boxgen/wiki/assets/bridge.jpg" min-width="360" max-width="800"></p>
 
-Some tell-tale
+The tell-tale sign that this mesh is not watertight, even before testing with boxgen, is that it has single faces that enclose no space. For example, the walls of the bridge are a single triangle thick, same for most every other part of the bridge. 
+
+In general, to fix thin wall issues, we need to grow our mesh a bit, so that those walled areas actually enclose something. The tool we will use for this is meshlab, an open-source tool available online, and that I cover in more detail in the [Meshlab Tutorial](https://github.com/ExeVirus/boxgen/wiki/Meshlab-Tutorial). What is important to understand is why I do things and not necessarily how at this point.
+
+So, in order:
+
+1. We must first import this mesh into meshlab:
+
+<p align="center"><img alt="import example" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced1.jpg" min-width="360" max-width="800"></p>
+
+2. Now to "stretch" or blow up our model like a balloon. To do so, we use multiple steps. First we do a "create solid wireframe", default settings will enlarge the mesh some
+
+<p align="center"><img alt="create solid wireframe look" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced2.jpg" min-width="360" max-width="800"></p>
+
+3. Then a montecarlo sampling (points on the mesh), 3,000,000 samples, this is so we can recreate the look of our current mesh.
+
+<p align="center"><img alt="montecarlo smapling" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced3.jpg" min-width="360" max-width="800"></p>
+
+4. Then a "surface reconstruction: VCG", but with "vertex splatting" on. (basically a voxelizer)
+
+<p align="center"><img alt="Surface Reconstruction" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced4.jpg" min-width="360" max-width="800"></p>
+
+5. Now we are getting closer. Next to fill in all those wholes, do a uniform mesh resample, but increase the offset to 51.5%, 1% accuracy:
+
+<p align="center"><img alt="Uniform Mesh Resample Upscale" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced5.jpg" min-width="360" max-width="800"></p>
+
+6. Now let's shrink it back down a bit with uniform mesh resample, but at 49.0% offset:
+
+<p align="center"><img alt="Uniform mesh resample downscale" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced6.jpg" min-width="360" max-width="800"></p>
+
+At this point, we have a watertight mesh, because uniform mesh resample does so, but there are too many faces at 12,000 for my liking, so we will do a "simplification: quadratic edge collapse decimation" with a target number of faces of 2000:
+
+<p align="center"><img alt="Decimated Result" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced6.jpg" min-width="360" max-width="800"></p>
+
+And there we have it, a mushy, watertight approximation of our mesh that boxgen can boxify correctly. Just export to obj and we can move on to part III. 
+
+# Part III: Boxgen with Watertight Model (the easy part)
+
+We now have our
