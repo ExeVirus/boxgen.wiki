@@ -13,7 +13,7 @@ It's under the MIT license, so feel free to use it for commercial products if yo
 
 ~~Below is an interactive plotly chart for you to play with from a boxes.html~~ 
 
-Curse you github wiki, I worked hard to make that :angryface: 
+Curse you github wiki, I worked hard to make that 😠 
 
 ~~Anyways, here's a link to the boxes.html page to interact with. Just open it in a new tab: [boxes.html]~~
 
