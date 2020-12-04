@@ -33,7 +33,7 @@ So, in order:
 
 2. Now to "stretch" or blow up our model like a balloon. To do so, we use multiple steps. First we do a "create solid wireframe", default settings will enlarge the mesh some
 
-<p align="center"><img alt="create solid wireframe look" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced2.jpg" min-width="360" max-width="800"></p>
+<p align="center"><img alt="create solid wireframe" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced2.jpg" min-width="360" max-width="800"></p>
 
 3. Then a montecarlo sampling (points on the mesh), 3,000,000 samples, this is so we can recreate the look of our current mesh.
 
@@ -43,7 +43,7 @@ So, in order:
 
 <p align="center"><img alt="Surface Reconstruction" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced4.jpg" min-width="360" max-width="800"></p>
 
-5. Now we are getting closer. Next to fill in all those wholes, do a uniform mesh resample, but increase the offset to 51.5%, 1% accuracy:
+5. Now we are getting closer. Next to fill in all those holes, do a uniform mesh resample, but increase the offset to 51.5%, 1% accuracy:
 
 <p align="center"><img alt="Uniform Mesh Resample Upscale" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced5.jpg" min-width="360" max-width="800"></p>
 
@@ -53,10 +53,23 @@ So, in order:
 
 At this point, we have a watertight mesh, because uniform mesh resample does so, but there are too many faces at 12,000 for my liking, so we will do a "simplification: quadratic edge collapse decimation" with a target number of faces of 2000:
 
-<p align="center"><img alt="Decimated Result" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced6.jpg" min-width="360" max-width="800"></p>
+<p align="center"><img alt="Decimated Result" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced7.jpg" min-width="360" max-width="800"></p>
 
 And there we have it, a mushy, watertight approximation of our mesh that boxgen can boxify correctly. Just export to obj and we can move on to part III. 
 
 # Part III: Boxgen with Watertight Model (the easy part)
 
-We now have our
+We now have our watertight bridge model, so let's boxify it. If you don't know how to do this, please complete the simple walkthrough. For those that have already, I used the following parameters:
+
+- spacing: 0.08
+- minfill: 0.7
+- minvol: 0.01
+- minqual: 0.01
+
+...and got this as my result:
+
+<p align="center"><img alt="Advanced End Result" src="https://github.com/ExeVirus/boxgen/wiki/assets/advanced_result.jpg" min-width="360" max-width="800"></p>
+
+26 boxes per 3x3x3 node area, which I about the sweet spot for my liking. Though again, still haven't had much in terms of performance issues reported yet :)
+
+Happy boxing!
