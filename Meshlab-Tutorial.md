@@ -93,7 +93,7 @@ Ah, you probably have far too many triangles in your model for what you actually
 
 You have a very optimized model from older style videogames, and we are going to have to fix that. Essentially you already have a watertight mesh, we just need to fill in the bottom. The easiest way I've found to do this, is to delete all faces from the top section of your mesh and leave only the bottom faces. Then perform a convex hull operation on these remaining faces. Then reload your original mesh and perform a CSG Operation (union) between these two meshes. Here's the visual guide:
 
-[Bottom is a Gaping Hole, guide](https://github.com/ExeVirus/boxgen/wiki/bottom_gaping_hole_guide.jpg)
+[Bottom is a Gaping Hole Guide](https://raw.githubusercontent.com/wiki/ExeVirus/boxgen/assets/bottom_gaping_holes_guide.jpg)
 
 ### I have many meshes I want to combine into a single mesh scene
 
