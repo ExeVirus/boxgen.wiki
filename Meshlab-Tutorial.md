@@ -75,7 +75,7 @@ The best way to fix this is to use a technique called ambient occlusion, which b
 
 Then we take the leftover geometry, run a poission sampling (just a good sample method), and run a screened poisson surface recontstruction on it to regenerate the surface of our mesh. Here's a link to a visual guide to accomplish this:
 
-[ambient occlusion guide](https://github.com/ExeVirus/boxgen/wiki/ambient_occlusion_guide.jpg)
+[Ambient Occlusion Guide](https://raw.githubusercontent.com/wiki/ExeVirus/boxgen/assets/ambient_occlusion_guide.jpg)
 
 ### My Poission Screened Surface Reconstruction has lots of holes....
 
@@ -83,7 +83,7 @@ A Poission surface will always be watertight, which is super handy because that 
 
 Here's the visual guide to do this:
 
-[Filling Holes guide](https://github.com/ExeVirus/boxgen/wiki/filling_holes_guide.jpg)
+[Filling Holes guide](https://raw.githubusercontent.com/wiki/ExeVirus/boxgen/assets/filling_holes_guide.jpg)
 
 ### My model is watertight, but it's taking forever to use in boxgen...
 
